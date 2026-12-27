@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kas Gudang WIP</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="header">
+  <div class="brand"><div class="logo">💎</div><div><h1>WIP Treasury</h1><span id="st" class="bdg baca">👁️ Mode Baca</span></div></div>
+  <button type="button" id="bta" class="b-auth" onclick="tAuth()">🔐 Login Admin</button>
+</div>
+<div class="div-switch">
+  <button type="button" class="bd on" id="d1" onclick="sDiv('Unit 1')">🏢 WIP Unit 1</button>
+  <button type="button" class="bd" id="d2" onclick="sDiv('Unit 2')">🏭 WIP Unit 2</button>
+</div>
+<div class="hero-card">
+  <div class="hero-top"><small>TOTAL SALDO KAS (<span id="ld">WIP UNIT 1</span>)</small><span class="chip">AKTIF</span></div>
+  <strong id="vs">Rp 0</strong>
+  <div class="hero-stats">
+    <div class="stat-item"><small>↗ Total Pemasukan</small><span id="vm" class="grn">Rp 0</span></div>
+    <div class="stat-line"></div>
+    <div class="stat-item"><small>↘ Total Pengeluaran</small><span id="vk" class="red">Rp 0</span></div>
+  </div>
+</div>
+<div class="nav-bar">
+  <button type="button" class="bm on" id="m-dash" onclick="sMenu('dash')">📊 Dashboard</button>
+  <button type="button" class="bm" id="m-iur" onclick="sMenu('iur')">👥 Iuran</button>
+  <button type="button" class="bm" id="m-kas" onclick="sMenu('kas')">💸 Kas Umum</button>
+  <button type="button" class="bm" id="m-rek" onclick="sMenu('rek')">📑 Rekap</button>
+</div>
+<div id="bn" class="info">👁️ Anda dalam <b>Mode Baca</b>. Login Admin <span class="td">WIP Unit 1</span> untuk mengelola kas.</div>
+
+<!-- TAB 1: DASHBOARD -->
+<div id="h-dash">
+  <div class="grid-2">
+    <div class="mini-card"><small>👥 Total Anggota</small><strong id="ds-agt">0 Orang</strong></div>
+    <div class="mini-card"><small>✅ Lunas Bulan Ini</small><strong id="ds-lns" class="grn">0% (0/0)</strong></div>
+  </div>
+  <div class="box">
+    <div class="box-head"><h4>📈 Rasio Arus Kas (<span class="td">WIP Unit 1</span>)</h4><span id="ds-rasio" class="tag">Sehat</span></div>
+    <div class="bar-wrap"><div id="bar-msk" class="bar-in" style="width:50%"></div></div>
+    <div class="bar-legend"><span>Pemasukan (<b id="p-msk">0%</b>)</span><span>Pengeluaran (<b id="p-klr">0%</b>)</span></div>
+  </div>
+  <div class="box">
+    <div class="box-head"><h4>🗓️ Aktivitas Bulan Ini (<span id="ds-bln">-</span>)</h4></div>
+    <div class="kpi-row"><div><small>Pemasukan Bulan Ini</small><strong id="ds-bm" class="grn">Rp 0</strong></div><div><small>Pengeluaran Bulan Ini</small><strong id="ds-bk" class="red">Rp 0</strong></div></div>
+  </div>
+  <div class="box">
+    <div class="box-head"><h4>🕒 5 Transaksi Terakhir</h4></div>
+    <div class="list" id="ds-last"></div>
+  </div>
+  <div class="box ao" style="display:none">
+    <div class="box-head"><h4>⚙️ Ganti User ID & Password (<span class="td">WIP Unit 1</span>)</h4></div>
+    <div class="grp"><label>User ID Baru</label><input type="text" id="new-u" placeholder="Masukkan User ID baru..."></div>
+    <div class="grp"><label>Password Baru</label><input type="text" id="new-p" placeholder="Masukkan Password baru..."></div>
+    <button type="button" class="bp" onclick="svAkun()">Simpan Akun Baru</button>
+  </div>
+</div>
+
+<!-- TAB 2: IURAN -->
+<div id="h-iur" style="display:none">
+  <div class="box ao" style="display:none"><div class="flex"><div style="flex:2"><label>Iuran Tetap / Bulan (Rp)</label><input type="number" id="ii" value="20000"></div><button type="button" class="bs" style="align-self:flex-end" onclick="svI()">Simpan</button></div></div>
+  <div class="box ao" style="display:none"><label>Tambah Anggota (<span class="td">WIP Unit 1</span>)</label><div class="flex"><input type="text" id="inm" placeholder="Nama lengkap..."><button type="button" class="bs" onclick="adA()">+ Tambah</button></div></div>
+  <div class="box"><div class="flex" style="align-items:center;justify-content:space-between;margin-bottom:10px"><label style="margin:0">Bulan (<span id="ln">Rp 20.000</span>):</label><input type="month" id="bi" style="width:auto" onchange="drI()"></div>
+  <div class="ngk"><h4>⚠️ Belum Bayar (<span id="jn">0</span> Orang):</h4><p id="tn">-</p></div><div class="list" id="la"></div></div>
+</div>
+
+<!-- TAB 3: KAS UMUM -->
+<div id="h-kas" style="display:none">
+  <div class="box ao" style="display:none"><h4 style="margin-bottom:8px;font-size:.9rem;color:#1e3a8a">+ Input Transaksi Kas</h4>
+    <div class="grp"><label>Bulan</label><input type="month" id="ib"></div><div class="grp"><label>Jenis</label><select id="ij"><option value="keluar">Pengeluaran (-)</option><option value="masuk">Pemasukan (+)</option></select></div>
+    <div class="grp"><label>Keterangan</label><input type="text" id="ik" placeholder="Keperluan..."></div><div class="grp"><label>Nominal (Rp)</label><input type="number" id="ino" placeholder="50000"></div>
+    <button type="button" class="bp" onclick="adK()">Simpan Transaksi</button>
+  </div>
+  <div class="box"><div class="flex" style="align-items:center;justify-content:space-between;margin-bottom:10px"><h4 style="font-size:.92rem">📋 Tabel Kas (<span class="td">WIP Unit 1</span>)</h4><button type="button" class="bg" onclick="exT()">📥 Unduh</button></div>
+    <div class="flex" style="margin-bottom:10px"><select id="fj" onchange="swF()" style="flex:1"><option value="bln">Per Bulan</option><option value="thn">Per Tahun</option></select><input type="month" id="fb" onchange="drT()" style="flex:1.2"><input type="number" id="ft" onchange="drT()" style="flex:1.2;display:none"></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Bulan</th><th>Nama / Ket</th><th class="r">Masuk</th><th class="r">Keluar</th><th class="ac" style="display:none"></th></tr></thead><tbody id="tb"></tbody>
+    <tfoot><tr class="end"><td colspan="2">Total</td><td class="r grn" id="tm">Rp 0</td><td class="r red" id="tk">Rp 0</td><td class="ac" style="display:none"></td></tr><tr class="end"><td colspan="2">Selisih</td><td colspan="2" class="r" id="ts">Rp 0</td><td class="ac" style="display:none"></td></tr></tfoot></table></div>
+  </div>
+</div>
+
+<!-- TAB 4: REKAP -->
+<div id="h-rek" style="display:none">
+  <div class="box"><div class="grp"><label>Periode Laporan</label><select id="ip" onchange="swP()"><option value="bln">Per Bulan</option><option value="thn">Per Tahun</option></select></div>
+    <div class="grp" id="bb"><label>Bulan</label><input type="month" id="rb" onchange="drR()"></div><div class="grp" id="bt" style="display:none"><label>Tahun</label><input type="number" id="rt" onchange="drR()"></div>
+    <table class="tbl"><tr><td>Saldo Awal</td><td class="r"><strong id="ra">Rp 0</strong></td></tr><tr><td>Pemasukan</td><td class="r grn"><strong id="rm">+ Rp 0</strong></td></tr><tr><td>Pengeluaran</td><td class="r red"><strong id="rk">- Rp 0</strong></td></tr><tr class="end"><td>Saldo Akhir</td><td class="r" id="rs">Rp 0</td></tr></table>
+    <button type="button" class="bg" style="width:100%;padding:10px;margin-top:10px" onclick="exR()">📥 Unduh Rekap</button>
+  </div>
+  <div class="box"><h4 style="margin-bottom:8px;font-size:.9rem">📋 Rincian Pengeluaran:</h4><div class="list" id="lr"></div></div>
+</div>
+
+<div id="ml" class="modal"><div class="mbox"><h3 style="margin-bottom:12px;color:#0f172a">🔐 Login Administrator</h3><div class="grp"><label>User ID</label><input type="text" id="lu" placeholder="admin1 / admin2"></div><div class="grp"><label>Password</label><input type="password" id="lp" placeholder="Password"></div><div class="flex" style="margin-top:14px"><button type="button" class="bd" onclick="cLog()">Batal</button><button type="button" class="bs" style="flex:1" onclick="dLog()">Masuk</button></div></div></div>
+<script src="app.js"></script>
+</body></html>
