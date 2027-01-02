@@ -127,28 +127,28 @@ function cek() {
       b = $('bta');
   if (adm === 'QRIS') {
     s.className = 'bdg adm-qris';
-    s.innerText = '📱 Admin QRIS';
+    s.innerText = 'ð± Admin QRIS';
   } else if (isUnitAdmin()) {
     s.className = 'bdg adm';
-    s.innerText = '🔑 Admin ' + adm;
+    s.innerText = 'ð Admin ' + adm;
   } else {
     s.className = 'bdg baca';
-    s.innerText = '👁️ Mode Baca';
+    s.innerText = 'ðï¸ Mode Baca';
   }
 
   b.className = adm ? 'b-auth out' : 'b-auth';
-  b.innerText = adm ? '🚪 Logout' : '🔐 Login Admin';
+  b.innerText = adm ? 'ðª Logout' : 'ð Login Admin';
 
   if (adm === 'QRIS') {
-    $('bn').innerHTML = '📱 Anda login sebagai <b>Admin QRIS</b>. Anda dapat menyetujui (Approve) pembayaran QRIS dari Unit 1 maupun Unit 2.';
+    $('bn').innerHTML = 'ð± Anda login sebagai <b>Admin QRIS</b>. Anda dapat menyetujui (Approve) pembayaran QRIS dari Unit 1 maupun Unit 2.';
     $('bn').style.display = 'block';
   } else if (isUnitAdmin() && canManageCurrentUnit()) {
     $('bn').style.display = 'none';
   } else if (isUnitAdmin() && !canManageCurrentUnit()) {
-    $('bn').innerHTML = '👁️ Anda login sebagai <b>Admin ' + adm + '</b>. Pada <b>WIP ' + div + '</b> akses Anda hanya <b>View Only</b>.';
+    $('bn').innerHTML = 'ðï¸ Anda login sebagai <b>Admin ' + adm + '</b>. Pada <b>WIP ' + div + '</b> akses Anda hanya <b>View Only</b>.';
     $('bn').style.display = 'block';
   } else {
-    $('bn').innerHTML = '👁️ Anda dalam <b>Mode Baca</b>. Saldo tergabung (Unit 1 &amp; Unit 2). Anda bisa kirim bukti QRIS di tab <b>Iuran &amp; QRIS</b> atau login admin.';
+    $('bn').innerHTML = 'ðï¸ Anda dalam <b>Mode Baca</b>. Saldo tergabung (Unit 1 &amp; Unit 2). Anda bisa kirim bukti QRIS di tab <b>Iuran &amp; QRIS</b> atau login admin.';
     $('bn').style.display = 'block';
   }
 
@@ -273,12 +273,12 @@ function drI() {
       (canEditUnit ? '<button type="button" class="hps" onclick="dlA(\'' + a.id + '\')">Hapus</button>' : '') +
       '</h4><span>' + b + ': ' + (u ? 'Lunas' : 'Belum') + '</span></div>' +
       (canEditUnit
-        ? '<button type="button" class="byr ' + (u ? 'ok' : 'no') + '" onclick="byr(\'' + a.id + '\',\'' + a.nama.replace(/'/g, '') + '\')">' + (u ? '✓ Lunas' : 'Bayar') + '</button>'
-        : '<span class="byr ' + (u ? 'ok' : 'no') + '">' + (u ? '✓ Lunas' : 'Belum') + '</span>');
+        ? '<button type="button" class="byr ' + (u ? 'ok' : 'no') + '" onclick="byr(\'' + a.id + '\',\'' + a.nama.replace(/'/g, '') + '\')">' + (u ? 'â Lunas' : 'Bayar') + '</button>'
+        : '<span class="byr ' + (u ? 'ok' : 'no') + '">' + (u ? 'â Lunas' : 'Belum') + '</span>');
     w.appendChild(d);
   });
   $('jn').innerText = n.length;
-  $('tn').innerText = l.length === 0 ? 'Belum ada anggota.' : (n.length === 0 ? '🎉 Semua lunas!' : n.join(', '));
+  $('tn').innerText = l.length === 0 ? 'Belum ada anggota.' : (n.length === 0 ? 'ð Semua lunas!' : n.join(', '));
 }
 
 // --- FITUR QRIS & ADMIN QRIS ---
@@ -455,7 +455,7 @@ function drQris() {
   wrap.innerHTML = '';
   qrisReq.forEach(function(q) {
     var stClass = q.status === 'approved' ? 'st-approved' : (q.status === 'rejected' ? 'st-rejected' : 'st-pending');
-    var stText = q.status === 'approved' ? '✓ Approved' : (q.status === 'rejected' ? '✕ Ditolak' : '⏳ Menunggu');
+    var stText = q.status === 'approved' ? 'â Approved' : (q.status === 'rejected' ? 'â Ditolak' : 'â³ Menunggu');
     var divEl = document.createElement('div');
     divEl.className = 'it q-item';
     divEl.innerHTML =
@@ -463,14 +463,14 @@ function drQris() {
         '<img src="' + q.bukti + '" class="bukti-thumb" onclick="lihatBukti(\'' + q.id + '\')" title="Klik untuk perbesar bukti">' +
         '<div class="q-info">' +
           '<h4>' + q.nama + '<span class="unit-tag">' + q.div + '</span></h4>' +
-          '<span>' + q.bln + ' • <strong class="grn">' + rp(q.nom) + '</strong></span><br>' +
+          '<span>' + q.bln + ' â¢ <strong class="grn">' + rp(q.nom) + '</strong></span><br>' +
           '<span style="font-size:.68rem;color:#94a3b8">' + q.waktu + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="q-actions">' +
         '<span class="st-pill ' + stClass + '">' + stText + '</span>' +
         (isQrisAdmin() && q.status === 'pending'
-          ? '<button type="button" class="b-app" onclick="approveQris(\'' + q.id + '\')">✓ Approve</button>' +
+          ? '<button type="button" class="b-app" onclick="approveQris(\'' + q.id + '\')">â Approve</button>' +
             '<button type="button" class="b-rej" onclick="rejectQris(\'' + q.id + '\')">Tolak</button>'
           : '') +
         (isQrisAdmin()
