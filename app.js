@@ -133,7 +133,7 @@ function cek() {
     s.innerText = 'ð Admin ' + adm;
   } else {
     s.className = 'bdg baca';
-    s.innerText = 'ðï¸ Mode Baca';
+    s.innerText = 'Mode Baca';
   }
 
   b.className = adm ? 'b-auth out' : 'b-auth';
